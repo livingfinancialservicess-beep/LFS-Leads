@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="Living Financial Services Loan Lead Management CRM">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>LIVING FINANCIAL SERVICES | CRM</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f6fa;--ink:#172b4d;--muted:#62748a;--line:#dce4ee;--green:#16845b;--red:#b83232}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,system-ui,Arial;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650}button.alt{background:#e8eef5;color:var(--ink)}button.red{background:var(--red)}.top{background:var(--navy);color:white;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brandline{display:flex;align-items:center;gap:12px}.brandlogo{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;flex:none}.brand{font-weight:850;font-size:19px;letter-spacing:.3px}.sub{font-size:12px;color:#c8d7e8}.wrap{max-width:1240px;margin:24px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 16px #17324d09;margin-bottom:16px}.login{max-width:430px;margin:8vh auto}.h{font-size:21px;font-weight:800;margin:0 0 5px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.stat b{display:block;font-size:28px}.stat span{font-size:13px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:750;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}textarea{min-height:70px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:210px}.toolbar select{width:auto;min-width:145px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button.active{background:var(--navy)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:750;background:#fff4d6;color:#805b00}.pill.Approved{background:#e2f5ec;color:#087447}.pill.Rejected{background:#fde9e7;color:#a52a20}.pill.Processing{background:#e6efff;color:#2056a5}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{background:#fff8e7;border:1px solid #f2dfac;padding:12px;border-radius:10px;font-size:13px}.err{color:var(--red)}.success{color:var(--green)}.leadcards{display:none}.leadcard{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:white}.leadcard .name{font-weight:800;font-size:16px}.leadcard .meta{font-size:12px;color:var(--muted);margin:3px 0 9px}.leadcard .cardrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.foot{color:var(--muted);text-align:center;font-size:11px;padding:15px}
+.staff-bottom-nav{display:none;position:fixed;z-index:1000;left:0;right:0;bottom:0;align-items:center;justify-content:space-around;gap:5px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px #102a4310}.staff-bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:#607087;font-size:11px;min-height:52px;padding:5px}.staff-bottom-nav button span{font-size:20px;line-height:1}.staff-bottom-nav button.active{background:#edf3f8;color:var(--navy)}
+.profile-demo{text-align:center;max-width:620px;margin:0 auto}
+.profile-avatar-demo{width:94px;height:94px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;background:#edf3f8;border:3px solid #dce6f0;font-size:42px}
+.profile-line{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.profile-line span{color:var(--muted)}dialog{max-height:88vh;overflow:auto}dialog .fields{margin-top:12px}
+@media(max-width:760px){body.staff-session .tabs{display:none}body{padding-bottom:82px}.staff-bottom-nav:not(.hidden){display:flex}.brandlogo{width:46px;height:46px}.top{padding:14px 16px;align-items:flex-start;flex-direction:column}.wrap{margin:14px auto;padding:0 11px}.panel{padding:15px;border-radius:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat b{font-size:23px}.fields{grid-template-columns:1fr}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1;min-width:0}.toolbar select{width:100%;min-width:0}.tablewrap{display:none}.leadcards{display:block}.tabs{width:100%}.tabs button{flex:1;padding:11px 8px}.h{font-size:19px}.brand{font-size:17px}}
+
+/* Compact loading indicators and animated login welcome */
+.login{position:relative;isolation:isolate;overflow:hidden;background:rgba(255,255,255,.86);backdrop-filter:blur(2px)}
+.login:before{content:"";position:absolute;z-index:-1;inset:0;background-image:var(--lfs-login-logo);background-repeat:no-repeat;background-position:center 52%;background-size:min(76%,320px);opacity:.13;pointer-events:none}
+.login>*{position:relative;z-index:1}.login .notice{background:rgba(255,248,231,.88)}
+.login-loader{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;flex-direction:row;gap:10px;background:rgba(245,248,252,.72);backdrop-filter:blur(2px)}
+.login-loader.hidden{display:none!important}.login-loader .mini-spinner{width:22px;height:22px;border:3px solid #d8e4ef;border-top-color:var(--blue);border-radius:50%;animation:lfsSpin .7s linear infinite}.login-loader strong{font-size:13px;letter-spacing:.1px;color:var(--navy)}
+.mini-spinner{display:inline-block;width:14px;height:14px;border:2px solid #cbd8e5;border-top-color:var(--blue);border-radius:50%;vertical-align:-2px;animation:lfsSpin .7s linear infinite;margin-right:7px}
+button.is-loading{opacity:.82;cursor:wait}button.is-loading .mini-spinner{border-color:#ffffff70;border-top-color:#fff}
+@keyframes lfsSpin{to{transform:rotate(360deg)}}
+.welcome-toy{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;border:1px solid #dce7f2;border-radius:14px;background:linear-gradient(120deg,#f4f9ff,#fff);overflow:hidden}
+.welcome-toy svg{width:82px;height:96px;flex:none;overflow:visible}.toy-wave{transform-origin:59px 39px;animation:toyWave 1.8s ease-in-out infinite}.toy-bob{animation:toyBob 2.2s ease-in-out infinite}.welcome-copy strong{display:block;color:#17324d;font-size:16px}.welcome-copy span{display:block;color:#64748b;font-size:12px;margin-top:4px}
+@keyframes toyWave{0%,100%{transform:rotate(0)}25%,55%{transform:rotate(18deg)}40%,70%{transform:rotate(-8deg)}}@keyframes toyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.mini-spinner,.toy-wave,.toy-bob{animation:none}}
+
+.doc-download-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.doc-download{display:inline-block;background:#1769aa;color:#fff;text-decoration:none;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap}.doc-download:hover{background:#102a43}button:disabled{opacity:.65;cursor:wait}
+</style>
+</head>
+<body style="--lfs-login-logo:url('./icon-512.png')">
+<div id="loginLoader" class="login-loader hidden" aria-live="polite"><span class="mini-spinner" aria-hidden="true"></span><strong>Logging in...</strong></div>
+<header class="top"><div><div class="brandline">\1./icon-192.png\2 alt="LFS company logo"><div><div class="brand">LIVING FINANCIAL SERVICES</div><div class="sub">LOAN LEAD MANAGEMENT CRM</div></div></div></div><div id="userbar" class="hidden"><span id="who"></span> &nbsp; <button class="alt" id="logout">Logout</button></div></header>
+<main class="wrap">
+<section id="login" class="panel login">
+ <h1 class="h">CRM Login</h1><p class="muted">Admin creates Staff ID and password. Staff can log in only with credentials issued by Admin.</p>
+ 
+ <form id="loginForm" style="margin-top:15px"><div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Enter Admin-issued Staff ID or username" required></div><div class="field" style="margin-top:10px"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div><div class="actions"><button type="submit">Login</button></div><div id="loginMsg" class="err"></div></form>
+ <p class="small muted">Staff login is available only after Admin creates the Staff ID and password.</p>
+ <div class="welcome-toy" aria-label="Welcome back animation">
+  <svg viewBox="0 0 90 100" role="img" aria-label="Friendly waving character">
+   <g class="toy-bob"><ellipse cx="44" cy="91" rx="25" ry="5" fill="#dbe6f1"/><rect x="25" y="48" width="39" height="35" rx="13" fill="#2877b9"/><rect x="31" y="76" width="10" height="14" rx="5" fill="#17324d"/><rect x="49" y="76" width="10" height="14" rx="5" fill="#17324d"/><circle cx="44" cy="29" r="20" fill="#f2bd91"/><path d="M25 28Q24 7 44 8Q64 8 64 27L59 20Q43 27 29 19Z" fill="#25364b"/><circle cx="37" cy="30" r="2" fill="#25364b"/><circle cx="51" cy="30" r="2" fill="#25364b"/><path d="M38 38Q44 43 51 37" fill="none" stroke="#9b5547" stroke-width="2" stroke-linecap="round"/><path d="M27 55L15 67" stroke="#f2bd91" stroke-width="8" stroke-linecap="round"/><g class="toy-wave"><path d="M62 56L70 38" stroke="#f2bd91" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="34" r="6" fill="#f2bd91"/></g></g>
+  </svg>
+  <div class="welcome-copy"><strong>Welcome Back!</strong><span>Ready to start your leads?</span></div>
+ </div>
+</section>
+<section id="app" class="hidden">
+ <div class="row" style="margin-bottom:14px"><div><h1 class="h" id="pageTitle">Dashboard</h1><div class="muted small" id="roleLabel"></div></div><div class="tabs"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="leads">Leads</button><button data-tab="staff" id="staffTab">Staff</button></div></div>
+ <section id="dashboardView"><div class="grid"><div class="stat"><b id="totalCount">0</b><span>Total leads</span></div><div class="stat"><b id="pendingCount">0</b><span>Pending</span></div><div class="stat"><b id="approvedCount">0</b><span>Approved</span></div><div class="stat"><b id="rejectedCount">0</b><span>Rejected</span></div></div><div class="panel" style="margin-top:16px"><div class="row"><h2 class="h">Recent leads</h2><button class="alt" id="dashRefresh">↻ Refresh</button></div><div class="tablewrap" id="recentTable"></div><div class="leadcards" id="recentCards"></div></div></section>
+ <section id="leadsView" class="hidden"><div class="panel"><div class="row"><div><h2 class="h">Loan lead register</h2><div class="muted small">Unlimited lead entries · Staff can add as many leads as needed</div></div><div class="actions" style="margin:0"><button class="alt" id="leadRefresh">↻ Refresh</button><button id="newLead">+ Add lead</button></div></div><div class="toolbar"><input id="search" placeholder="Search customer, mobile or ID"><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Processing</option><option>Approved</option><option>Rejected</option></select><select id="loanFilter"><option value="">All loan types</option><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>LAP Loan</option><option>Gold Loan</option></select></div><div class="tablewrap" id="leadTable"></div><div class="leadcards" id="leadCards"></div></div></section>
+ <section id="staffView" class="hidden"><div class="panel"><div class="row"><h2 class="h">Staff accounts</h2><div class="actions" style="margin:0"><button class="alt" id="staffRefresh">↻ Refresh</button><button id="createStaffBtn">+ Create Staff ID</button></div></div><p class="muted small">Only Admin can create Staff IDs and set login passwords. Staff cannot self-register. Admin can activate or deactivate login access; status changes show date and time.</p><div class="tablewrap" id="staffTable"></div><div class="leadcards" id="staffCards"></div></div>
+ <div class="panel"><div class="row"><h2 class="h">Attendance & Payroll</h2><button class="alt" id="attendanceRefresh">↻ Refresh</button></div>
+ <p class="muted small">Attendance & Payroll cloud sync will be enabled in Phase 2. Payslip preview remains local until then.</p>
+ <div class="toolbar"><input type="month" id="payMonth"><input type="date" id="attendanceDate"><select id="attendanceStaffFilter"><option value="">All staff</option></select></div>
+ <div class="tablewrap" id="attendanceTable"></div><div class="leadcards" id="attendanceCards"></div>
+ <div class="actions"><button id="generateAllPayslips" class="alt">Generate selected month payslip</button></div><div id="payrollSummary" class="small muted"></div>
+ </div></section>
+<section id="profileView" class="hidden">
+  <div class="panel profile-demo">
+    <div class="profile-avatar-demo">👤</div>
+    <h2 id="profileName" class="h">Staff Name</h2>
+    <p id="profileRole" class="muted">STAFF ACCOUNT</p>
+    <div class="profile-line"><span>Staff ID</span><b id="profileId">—</b></div>
+    <div class="profile-line"><span>Username</span><b id="profileUsername">—</b></div>
+    <div class="profile-line"><span>Company</span><b>LIVING FINANCIAL SERVICES</b></div>
+    <div class="actions"><button type="button" class="alt" id="profileLogout">Logout</button></div>
+  </div>
+</section>
+</section>
+<nav id="staffBottomNav" class="staff-bottom-nav hidden" aria-label="Staff navigation">
+  <button type="button" class="active" data-staff-tab="dashboard"><span>⌂</span>Home</button>
+  <button type="button" data-staff-tab="leads"><span>▤</span>Leads</button>
+  <button type="button" data-staff-tab="profile"><span>♙</span>My Profile</button>
+</nav>
+
+</main>
+<dialog id="staffDialog" style="border:0;border-radius:15px;max-width:560px;width:calc(100% - 22px);padding:0;box-shadow:0 20px 70px #0004">
+<div class="panel" style="margin:0">
+ <div class="row"><h2 class="h">Create Staff ID</h2><button type="button" class="alt" id="closeStaff">Close</button></div>
+ <form id="staffForm"><div class="fields">
+  <div class="field"><label>Staff name *</label><input id="staffName" required></div>
+  <div class="field"><label>Staff ID *</label><input id="staffIdInput" placeholder="LFS003" required></div>
+  <div class="field"><label>Username *</label><input id="staffUsername" required></div>
+  <div class="field"><label>Temporary password *</label><input id="staffPassword" minlength="12" type="password" minlength="6" required></div>
+  <div class="field"><label>Mobile number *</label><input id="staffMobile" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required></div>
+  <div class="field"><label>Email ID *</label><input id="staffEmail" type="email" required></div>
+  <div class="field"><label>Address</label><textarea id="staffAddress"></textarea></div>
+  <div class="field"><label>Designation *</label><input id="staffDesignation" placeholder="Loan Executive" required></div>
+  <div class="field"><label>Date of joining *</label><input id="staffJoining" type="date" required></div>
+  <div class="field"><label>Monthly salary (₹) *</label><input id="staffSalary" type="number" min="0" step="1" required></div>
+  <div class="field"><label>Payroll working days / month *</label><input id="staffWorkDays" type="number" min="1" max="31" value="26" required></div>
+  <div class="field"><label>Department</label><input id="staffDepartment" value="OPERATIONS"></div>
+  <div class="field"><label>PAN Number</label><input id="staffPan" maxlength="10" placeholder="ABCDE1234F"></div>
+  <div class="field"><label>Bank Name</label><input id="staffBankName"></div>
+  <div class="field"><label>Bank Account Number</label><input id="staffBankAccount" inputmode="numeric"></div>
+  <div class="field"><label>IFSC Code</label><input id="staffIfsc" maxlength="11"></div>
+  <div class="field"><label>UAN Number</label><input id="staffUan"></div>
+  <div class="field"><label>PF Number</label><input id="staffPf"></div>
+  <div class="field"><label>ESI Number</label><input id="staffEsi"></div>
+  <div class="field"><label>Basic Salary (₹)</label><input id="staffBasic" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>HRA (₹)</label><input id="staffHra" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Other Allowance (₹)</label><input id="staffAllowance" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Bonus / Incentive (₹)</label><input id="staffBonus" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>PF Deduction (₹)</label><input id="staffPfDeduction" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>ESI Deduction (₹)</label><input id="staffEsiDeduction" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Other Deduction (₹)</label><input id="staffOtherDeduction" type="number" min="0" step="0.01" value="0"></div>
+ </div><div class="actions"><button type="submit">Create Staff Account</button><button type="button" class="alt" id="cancelStaff">Cancel</button></div><div id="staffMsg" class="err"></div></form>
+</div></dialog>
+<dialog id="leadDialog" style="border:0;border-radius:15px;max-width:650px;width:calc(100% - 22px);padding:0;box-shadow:0 20px 70px #0004"><div class="panel" style="margin:0"><div class="row"><h2 class="h">Add loan lead</h2><button class="alt" id="closeLead">Close</button></div><form id="leadForm"><div class="fields">
+<div class="field"><label>Customer full name *</label><input id="cName" required></div><div class="field"><label>Mobile number *</label><input id="cMobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div>
+<div class="field"><label>Email</label><input id="cEmail" type="email"></div><div class="field"><label>Loan type *</label><select id="cLoan" required><option value="">Select loan</option><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>LAP Loan</option><option>Gold Loan</option></select></div>
+<div class="field"><label>Employment type *</label><select id="cEmployment" required><option value="">Select</option><option value="Salary">Salary</option><option value="Self-employed">Self-employed</option></select></div><div class="field"><label>Required amount (₹)</label><input id="cAmount" type="number" min="0"></div>
+<div id="salaryFields" class="fields hidden" style="grid-column:1/-1"><div class="field"><label>Company name *</label><input id="cCompanyName"></div><div class="field"><label>Company pincode *</label><input id="cCompanyPincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></div><div class="field" style="grid-column:1/-1"><label>Company address *</label><textarea id="cCompanyAddress"></textarea></div><div class="field"><label>Salary received per month (₹) *</label><input id="cSalaryReceived" type="number" min="1" step="0.01"></div><div class="field" style="grid-column:1/-1"><label>Upload documents (maximum 25 files)</label><input id="cSalaryDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"><small class="muted">Maximum 25 files; total size up to 15 MB.</small></div></div>
+<div id="selfFields" class="fields hidden" style="grid-column:1/-1"><div class="field"><label>Office name *</label><input id="cOfficeName"></div><div class="field"><label>Office pincode *</label><input id="cOfficePincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></div><div class="field" style="grid-column:1/-1"><label>Office address *</label><textarea id="cOfficeAddress"></textarea></div><div class="field"><label>Monthly income (₹) *</label><input id="cMonthlyIncome" type="number" min="1" step="0.01"></div><div class="field" style="grid-column:1/-1"><label>Upload documents (maximum 25 files)</label><input id="cSelfDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"><small class="muted">Maximum 25 files; total size up to 15 MB.</small></div></div>
+<div class="field"><label>City (auto-filled from pincode)</label><input id="cCity" placeholder="Enter company / office pincode first"><small id="cityLookupMsg" class="muted">City / district will be filled automatically.</small></div><div class="field" style="grid-column:1/-1"><label>Notes</label><textarea id="cNotes"></textarea></div></div><div class="actions"><button type="submit">Save lead</button><button type="button" class="alt" id="cancelLead">Cancel</button></div><div id="leadMsg"></div></form></div></dialog>
+<dialog id="detailDialog" style="border:0;border-radius:15px;max-width:700px;width:calc(100% - 22px);padding:0;box-shadow:0 20px 70px #0004"><div class="panel" style="margin:0"><div class="row"><h2 class="h">Lead details</h2><button class="alt" id="closeDetail">Close</button></div><div id="detailBody"></div></div></dialog>
+<script>
+const $=id=>document.getElementById(id);let user=null;
+const API_URL="api.php";
+let authToken=sessionStorage.getItem("lfs_api_token")||"";
+let users=[], attendance=[], leads=[];
+const nowStamp=()=>new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const monthNow=()=>localDate().slice(0,7);
+async function api(action,data={},token=authToken){
+ const response=await fetch(API_URL,{cache:"no-store",method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,data,token})});
+ const raw=await response.text();
+ let result;try{result=JSON.parse(raw);}catch(parseErr){throw new Error("Server returned a non-JSON response. Check api.php / Apps Script deployment.");}
+ if(!response.ok)throw new Error("Backend HTTP "+response.status);
+ if(result&&result.success===false)throw new Error(result.message||"Backend request failed.");
+ return result;
+}
+function mapLead(x){return {id:String(x.Lead_ID||""),name:String(x.Customer_Name||""),mobile:String(x.Mobile||""),email:String(x.Email||""),loan:String(x.Loan_Type||""),employment:String(x.Employment_Type||""),amount:Number(x.Amount||0),city:String(x.City||""),company:String(x.Company||""),companyName:String(x.Company_Name||""),companyAddress:String(x.Company_Address||""),companyPincode:String(x.Company_Pincode||""),salaryReceived:Number(x.Salary_Received||0),officeName:String(x.Office_Name||""),officeAddress:String(x.Office_Address||""),officePincode:String(x.Office_Pincode||""),monthlyIncome:Number(x.Monthly_Income||0),documents:Array.isArray(x.Documents)?x.Documents:[],notes:String(x.Notes||""),status:String(x.Status||"Pending"),staff:String(x.Staff_Name||x.Staff_ID||""),staffId:String(x.Staff_ID||""),staffUser:String(x.Username||""),remark:String(x.Admin_Remark||""),createdDate:x.Created_Date||""}}
+function mapStaff(x){return {name:String(x.Staff_Name||""),staffId:String(x.Staff_ID||""),username:String(x.Username||""),role:String(x.Role||"Staff").toLowerCase(),active:String(x.Status||"").toLowerCase()==="active",mobile:String(x.Mobile||""),email:String(x.Email||""),address:String(x.Address||""),designation:String(x.Designation||""),joiningDate:String(x.DOJ||""),monthlySalary:Number(x.Monthly_Salary||0),workDays:Number(x.Working_Days||26),department:String(x.Department||""),pan:String(x.PAN||""),bankName:String(x.Bank_Name||""),bankAccount:String(x.Account_No||""),ifsc:String(x.IFSC||""),uan:String(x.UAN||""),pfNumber:String(x.PF_No||""),esiNumber:String(x.ESI_No||""),basicSalary:Number(x.Basic||0),hra:Number(x.HRA||0),allowance:Number(x.Allowance||0),bonus:Number(x.Bonus||0),pfDeduction:Number(x.PF_Deduction||0),esiDeduction:Number(x.ESI_Deduction||0),otherDeduction:Number(x.Other_Deduction||0)}}
+async function refreshAll(){
+ // Fetch only the data needed for the current role. Dashboard counts are derived from leads,
+ // avoiding a second full Leads read from getDashboard.
+ const jobs=[api("getLeads")];
+ if(admin())jobs.push(api("getStaff"));
+ const result=await Promise.all(jobs);
+ leads=(Array.isArray(result[0])?result[0]:[]).map(mapLead);
+ if(admin())users=(Array.isArray(result[1])?result[1]:[]).map(mapStaff);
+ render();
+ if(admin())renderStaff();
+ return {totalLeads:leads.length,pending:leads.filter(x=>x.status==="Pending").length,processing:leads.filter(x=>x.status==="Processing").length,approved:leads.filter(x=>x.status==="Approved").length,rejected:leads.filter(x=>x.status==="Rejected").length};
+}
+let refreshBusy=false;
+async function runRefresh(button,label="Refreshing CRM..."){
+ if(refreshBusy)return;
+ refreshBusy=true;
+ const oldHtml=button?button.innerHTML:"";
+ if(button){button.disabled=true;button.classList.add("is-loading");button.innerHTML='<span class="mini-spinner" aria-hidden="true"></span>'+label.replace(/^Refreshing /i,"");}
+ try{dashboardData=await refreshAll();if(admin())renderAttendance();}
+ catch(err){alert("Refresh failed: "+(err.message||err));}
+ finally{if(button){button.disabled=false;button.classList.remove("is-loading");button.innerHTML=oldHtml;}refreshBusy=false;}
+}
+function saveUsers(){/* Staff accounts are stored in Google Sheets. */}
+function saveAttendance(){/* Attendance sync is Phase 2. */}
+function saveLeads(){/* Leads are stored in Google Sheets. */}
+let dashboardData={totalLeads:0,pending:0,processing:0,approved:0,rejected:0};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN"), admin=()=>user?.role==="admin";
+function visible(){return admin()?leads:leads.filter(l=>l.staffId===user.staffId)}
+function tab(t){
+ ["dashboard","leads","staff","profile"].forEach(x=>{const el=$(x+"View");if(el)el.classList.toggle("hidden",x!==t)});
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+ document.querySelectorAll("[data-staff-tab]").forEach(b=>b.classList.toggle("active",b.dataset.staffTab===t));
+ $("pageTitle").textContent=t==="staff"?"Staff management":t==="leads"?"Loan leads":t==="profile"?"My Profile":"Dashboard";
+ if(t==="staff"){renderStaff();renderAttendance()}
+ if(t==="profile"&&user){$("profileName").textContent=user.name;$("profileRole").textContent=user.role.toUpperCase()+" ACCOUNT";$("profileId").textContent=user.staffId;$("profileUsername").textContent=user.username}
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll("[data-staff-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.staffTab));
+if($("profileLogout")) $("profileLogout").onclick=()=>$("logout").click();
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("loginForm").querySelector('button[type="submit"]');
+ if(btn)btn.disabled=true;$("loginMsg").textContent="";$("loginLoader").classList.remove("hidden");
+ try{
+  const result=await api("login",{username:$("username").value.trim(),password:$("password").value},"");
+  authToken=result.token;sessionStorage.setItem("lfs_api_token",authToken);
+  const u=result.user||{};user={username:$("username").value.trim(),staffId:String(u.staffId||""),name:String(u.name||""),role:String(u.role||"Staff").toLowerCase(),active:true};sessionStorage.setItem("lfs_user",JSON.stringify(user));
+  await refreshAll();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("userbar").classList.remove("hidden");
+  $("who").textContent=user.name+" · "+user.role.toUpperCase();$("roleLabel").textContent=user.role.toUpperCase()+" ACCOUNT";
+  document.body.classList.toggle("staff-session",!admin());$("staffTab").classList.toggle("hidden",!admin());
+  $("staffBottomNav").classList.toggle("hidden",admin());$("newLead").classList.remove("hidden");
+  render();tab("dashboard");
+ }catch(err){$("loginMsg").textContent=err.message||"Login failed. Check Backend URL and deployment access."}
+ finally{$("loginLoader").classList.add("hidden");if(btn)btn.disabled=false}
+};
+$("logout").onclick=async()=>{
+ try{if(authToken)await api("logout",{},authToken)}catch(e){}
+ authToken="";sessionStorage.removeItem("lfs_api_token");sessionStorage.removeItem("lfs_user");user=null;leads=[];users=[];
+ $("app").classList.add("hidden");$("login").classList.remove("hidden");$("userbar").classList.add("hidden");
+ document.body.classList.remove("staff-session");$("staffBottomNav").classList.add("hidden");$("username").value="";$("password").value="";
+};
+function rowHtml(l){return `<tr><td><b>${esc(l.id)}</b></td><td>${esc(l.name)}</td><td>${esc(l.mobile)}</td><td>${esc(l.loan)}</td><td>${esc(l.staff)}</td><td><span class="pill ${esc(l.status)}">${esc(l.status)}</span></td><td>${esc(l.remark||"—")}</td><td><button class="alt" data-view="${esc(l.id)}">View</button></td></tr>`}
+function cardHtml(l){return `<div class="leadcard"><div class="cardrow"><div class="name">${esc(l.name)}</div><span class="pill ${esc(l.status)}">${esc(l.status)}</span></div><div class="meta">${esc(l.id)} · ${esc(l.mobile)}</div><div>${esc(l.loan)} · ${money(l.amount)}</div><div class="meta">Staff: ${esc(l.staff)}</div><div class="small"><b>Admin remark:</b> ${esc(l.remark||"No remark yet")}</div><div class="actions"><button class="alt" data-view="${esc(l.id)}">View details</button></div></div>`}
+function table(rows){return rows.length?`<table><thead><tr><th>Customer ID</th><th>Customer</th><th>Mobile</th><th>Loan</th><th>Staff</th><th>Status</th><th>Admin remark</th><th>Action</th></tr></thead><tbody>${rows.map(rowHtml).join("")}</tbody></table>`:'<p class="muted">No leads found.</p>'}
+function render(){const list=visible(),count=s=>list.filter(l=>l.status===s).length;$("totalCount").textContent=list.length;$("pendingCount").textContent=count("Pending");$("approvedCount").textContent=count("Approved");$("rejectedCount").textContent=count("Rejected");$("recentTable").innerHTML=table(list.slice(0,5));$("recentCards").innerHTML=list.slice(0,5).map(cardHtml).join("");const term=$("search").value.toLowerCase(),st=$("statusFilter").value,loan=$("loanFilter").value;const filtered=list.filter(l=>(!term||[l.name,l.mobile,l.id].some(v=>v.toLowerCase().includes(term)))&&(!st||l.status===st)&&(!loan||l.loan===loan));$("leadTable").innerHTML=table(filtered);$("leadCards").innerHTML=filtered.map(cardHtml).join("")}
+$("search").oninput=$("statusFilter").onchange=$("loanFilter").onchange=render;
+$("dashRefresh").onclick=()=>runRefresh($("dashRefresh"),"Refreshing dashboard...");
+$("leadRefresh").onclick=()=>runRefresh($("leadRefresh"),"Refreshing leads...");
+$("staffRefresh").onclick=()=>runRefresh($("staffRefresh"),"Refreshing staff accounts...");
+$("newLead").onclick=()=>$("leadDialog").showModal();$("closeLead").onclick=$("cancelLead").onclick=()=>$("leadDialog").close();
+function updateEmploymentFields(){
+ const type=$("cEmployment").value;$("salaryFields").classList.toggle("hidden",type!=="Salary");$("selfFields").classList.toggle("hidden",type!=="Self-employed");
+ ["cCompanyName","cCompanyAddress","cCompanyPincode","cSalaryReceived"].forEach(id=>$(id).required=type==="Salary");
+ ["cOfficeName","cOfficeAddress","cOfficePincode","cMonthlyIncome"].forEach(id=>$(id).required=type==="Self-employed");
+}
+$("cEmployment").addEventListener("change",updateEmploymentFields);
+function checkFiles(input){if(input.files.length>25){alert("Maximum 25 files are allowed.");input.value="";return false;}return true;}
+$("cSalaryDocs").addEventListener("change",function(){checkFiles(this)});$("cSelfDocs").addEventListener("change",function(){checkFiles(this)});
+let pinTimer;
+async function lookupCity(pin){const msg=$("cityLookupMsg");if(!/^\d{6}$/.test(pin)){msg.textContent="Enter a valid 6-digit pincode.";return;}msg.textContent="Looking up city / district...";try{const r=await fetch("https://api.postalpincode.in/pincode/"+encodeURIComponent(pin));const j=await r.json(),p=j?.[0]?.PostOffice;if(j?.[0]?.Status==="Success"&&p?.length){$("cCity").value=p[0].District||p[0].Name||"";msg.textContent="City / district filled from pincode.";}else msg.textContent="Pincode not found. Enter city manually.";}catch(e){msg.textContent="Lookup unavailable. Enter city manually.";}}
+function bindPin(id){$(id).addEventListener("input",()=>{const el=$(id);el.value=el.value.replace(/\D/g,"").slice(0,6);const pin=el.value;clearTimeout(pinTimer);if(pin.length===6)pinTimer=setTimeout(()=>lookupCity(pin),400);});}
+bindPin("cCompanyPincode");bindPin("cOfficePincode");
+function fileToPayload(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,mimeType:file.type||"application/octet-stream",base64:String(r.result).split(",")[1]||""});r.onerror=()=>reject(new Error("Unable to read "+file.name));r.readAsDataURL(file);});}
+$("leadForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("leadForm").querySelector('button[type="submit"]');if(btn)btn.disabled=true;const employment=$("cEmployment").value,files=Array.from((employment==="Salary"?$("cSalaryDocs"):$("cSelfDocs")).files);
+ try{
+  if(files.length>25)throw new Error("Maximum 25 files are allowed.");const total=files.reduce((n,f)=>n+f.size,0);if(total>15*1024*1024)throw new Error("Total document size must be 15 MB or less.");
+  $("leadMsg").textContent="Uploading documents to Google Drive and saving customer details to Google Sheets...";
+  const docs=await Promise.all(files.map(fileToPayload));
+  const payload={Customer_Name:$("cName").value.trim(),Mobile:$("cMobile").value.trim(),Email:$("cEmail").value.trim(),Loan_Type:$("cLoan").value,Employment_Type:employment,Amount:Number($("cAmount").value||0),City:$("cCity").value.trim(),Notes:$("cNotes").value.trim(),Documents:docs,
+   Company_Name:employment==="Salary"?$("cCompanyName").value.trim():"",Company_Address:employment==="Salary"?$("cCompanyAddress").value.trim():"",Company_Pincode:employment==="Salary"?$("cCompanyPincode").value.trim():"",Salary_Received:employment==="Salary"?Number($("cSalaryReceived").value||0):0,
+   Office_Name:employment==="Self-employed"?$("cOfficeName").value.trim():"",Office_Address:employment==="Self-employed"?$("cOfficeAddress").value.trim():"",Office_Pincode:employment==="Self-employed"?$("cOfficePincode").value.trim():"",Monthly_Income:employment==="Self-employed"?Number($("cMonthlyIncome").value||0):0};
+  const saved=await api("addLead",payload);$("leadMsg").textContent="Saved successfully. Lead ID: "+saved.leadId;$("leadForm").reset();updateEmploymentFields();$("cityLookupMsg").textContent="City / district will be filled automatically.";await refreshAll();setTimeout(()=>{$("leadDialog").close();tab("leads")},500);
+ }catch(err){$("leadMsg").textContent="Save failed: "+err.message;}
+ finally{if(btn)btn.disabled=false;}
+};
+function openLead(id){const l=leads.find(x=>x.id===id);if(!l||(!admin()&&l.staffId!==user.staffId))return;
+ const emp=l.employment==="Salary"?[["Company name",l.companyName||l.company],["Company address",l.companyAddress],["Company pincode",l.companyPincode],["Salary received per month",money(l.salaryReceived)]]:l.employment==="Self-employed"?[["Office name",l.officeName||l.company],["Office address",l.officeAddress],["Office pincode",l.officePincode],["Monthly income",money(l.monthlyIncome)]]:[];
+ const docHtml=l.documents.length?l.documents.map((d,i)=>{const fileId=String(d.fileId||"");return `<div class="doc-download-row"><span>${esc(d.name||("Document "+(i+1)))} <span class="muted small">(${Math.ceil(Number(d.size||0)/1024)} KB)</span></span><button type="button" class="doc-download" data-doc-download="${esc(fileId)}" data-lead-id="${esc(l.id)}" ${fileId?"":"disabled"}>⬇ Download</button></div>`}).join(""):"No documents uploaded";
+ const fields=[["Customer ID",l.id],["Customer name",l.name],["Mobile",l.mobile],["Email",l.email],["Loan type",l.loan],["Employment",l.employment],...emp,["Required amount",money(l.amount)],["City",l.city],["Staff",l.staff+" ("+l.staffId+")"],["Submitted",l.createdDate],["Notes",l.notes],["Uploaded documents",docHtml],["Status",l.status],["Admin remark",l.remark||"—"]];
+ $("detailBody").innerHTML=`<div class="fields">${fields.map(([k,v])=>`<div class="field"><label>${esc(k)}</label><div>${v||"—"}</div></div>`).join("")}</div>${admin()?`<hr style="border:0;border-top:1px solid #dce4ee;margin:16px 0"><div class="fields"><div class="field"><label>Update status</label><select id="dStatus">${["Pending","Processing","Approved","Rejected"].map(s=>`<option ${l.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div class="field"><label>Admin remark</label><input id="dRemark" value="${esc(l.remark)}"></div></div><div class="actions"><button id="saveUpdate">Save update</button><button class="red" id="deleteUpdate">Delete lead</button></div>`:"<p class='small muted'>Only Admin can change status or add remarks.</p>"}`;
+ $("detailDialog").showModal();if(admin()){$("saveUpdate").onclick=async()=>{try{await api("updateLeadStatus",{leadId:id,status:$("dStatus").value,remark:$("dRemark").value});await refreshAll();openLead(id);}catch(e){alert("Update failed: "+e.message)}};$("deleteUpdate").onclick=async()=>{if(confirm("Delete this lead from Google Sheets? The Drive documents will remain in Drive.")){try{await api("deleteLead",{leadId:id});$("detailDialog").close();await refreshAll();}catch(e){alert("Delete failed: "+e.message)}}};}
+}
+
+// Download documents through the authenticated Apps Script endpoint, not a public Drive URL.
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-doc-download]");if(!b)return;
+ const fileId=b.dataset.docDownload,leadId=b.dataset.leadId;if(!fileId||!leadId)return;
+ const old=b.textContent;b.disabled=true;b.textContent="Downloading...";
+ try{
+  const r=await api("downloadLeadDocument",{leadId,fileId});
+  const raw=atob(r.base64),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
+  const blob=new Blob([arr],{type:r.mimeType||"application/octet-stream"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=r.fileName||"document";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(err){alert("Document download failed: "+err.message);}
+ finally{b.disabled=false;b.textContent=old;}
+});
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)openLead(b.dataset.view)});
+$("closeDetail").onclick=()=>$("detailDialog").close();
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderStaff(){
+ const list=users.filter(u=>u.role==="staff");
+ const statusText=s=>s.active?"Active":"Inactive";
+ $("staffTable").innerHTML=list.length?`<table><thead><tr><th>Staff name / ID</th><th>Username</th><th>Leads</th><th>Login status</th><th>Created date & time</th><th>Status changed</th><th>Action</th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><br><small>${esc(s.staffId)}</small></td><td>${esc(s.username)}<br><small>${esc(s.mobile||"")} · ${esc(s.designation||"")}</small></td><td>${leads.filter(l=>l.staffId===s.staffId).length}</td><td><span class="pill ${s.active?"Approved":"Rejected"}">${statusText(s)}</span></td><td>${esc(s.createdAt||"—")}</td><td>${esc(s.statusAt||"—")}</td><td><button class="${s.active?"red":"alt"}" data-staff-toggle="${esc(s.username)}">${s.active?"Set Inactive":"Set Active"}</button> <button class="red" data-staff-delete="${esc(s.staffId)}">Delete Staff ID</button></td></tr>`).join("")}</tbody></table>`:'<p class="muted">No staff accounts created.</p>';
+ $("staffCards").innerHTML=list.map(s=>`<div class="leadcard"><div class="cardrow"><b>${esc(s.name)}</b><span class="pill ${s.active?"Approved":"Rejected"}">${statusText(s)}</span></div><div class="meta">${esc(s.staffId)} · ${esc(s.username)}</div><div class="small">${esc(s.mobile||"—")} · ${esc(s.email||"—")}<br>${esc(s.designation||"—")} · Salary ${money(s.monthlySalary||0)}/month<br>Joined: ${esc(s.joiningDate||"—")}<br>Created: ${esc(s.createdAt||"—")}<br>Status changed: ${esc(s.statusAt||"—")}</div><div class="actions"><button class="${s.active?"red":"alt"}" data-staff-toggle="${esc(s.username)}">${s.active?"Set Inactive":"Set Active"}</button><button class="red" data-staff-delete="${esc(s.staffId)}">Delete Staff ID</button></div></div>`).join("");
+}
+$("createStaffBtn").onclick=()=>{$("staffForm").reset();$("staffMsg").textContent="";$("staffDialog").showModal()};
+$("closeStaff").onclick=$("cancelStaff").onclick=()=>$("staffDialog").close();
+$("staffForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("staffForm").querySelector('button[type="submit"]');if(btn)btn.disabled=true;
+ $("staffMsg").textContent="Creating staff account...";
+ const payload={
+  Staff_ID:$("staffIdInput").value.trim().toUpperCase(),Staff_Name:$("staffName").value.trim(),
+  Username:$("staffUsername").value.trim(),Password:$("staffPassword").value,
+  Mobile:$("staffMobile").value.trim(),Email:$("staffEmail").value.trim(),Address:$("staffAddress").value.trim(),
+  Designation:$("staffDesignation").value.trim(),DOJ:$("staffJoining").value,Monthly_Salary:Number($("staffSalary").value||0),
+  Working_Days:Number($("staffWorkDays").value||26),Department:$("staffDepartment").value.trim(),PAN:$("staffPan").value.trim().toUpperCase(),
+  Bank_Name:$("staffBankName").value.trim(),Account_No:$("staffBankAccount").value.trim(),IFSC:$("staffIfsc").value.trim().toUpperCase(),
+  UAN:$("staffUan").value.trim(),PF_No:$("staffPf").value.trim(),ESI_No:$("staffEsi").value.trim(),
+  Basic:Number($("staffBasic").value||0),HRA:Number($("staffHra").value||0),Allowance:Number($("staffAllowance").value||0),
+  Bonus:Number($("staffBonus").value||0),PF_Deduction:Number($("staffPfDeduction").value||0),
+  ESI_Deduction:Number($("staffEsiDeduction").value||0),Other_Deduction:Number($("staffOtherDeduction").value||0)
+ };
+ try{
+  await api("createStaff",payload);$("staffDialog").close();$("staffForm").reset();await refreshAll();renderStaff();
+ }catch(err){$("staffMsg").textContent="Create failed: "+err.message}
+ finally{if(btn)btn.disabled=false}
+};
+document.addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-staff-toggle]");if(!btn||!admin())return;
+ const s=users.find(u=>u.username===btn.dataset.staffToggle&&u.role==="staff");if(!s)return;
+ try{await api("setStaffStatus",{staffId:s.staffId,status:s.active?"Inactive":"Active"});await refreshAll();renderStaff()}
+ catch(err){alert("Status update failed: "+err.message)}
+});
+
+
+
+document.addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-staff-delete]");
+ if(!btn||!admin())return;
+ const staffId=btn.dataset.staffDelete;
+ if(!confirm(`Delete Staff ID ${staffId}? This removes the staff login account. Existing leads, attendance and payroll history will be retained.`))return;
+ btn.disabled=true;
+ try{await api("deleteStaff",{staffId});await refreshAll();renderStaff();alert("Staff login account deleted. Historical records retained.");}
+ catch(err){alert("Delete staff failed: "+err.message);btn.disabled=false;}
+});
+
+function renderAttendance(){
+ const month=$("payMonth").value||monthNow();if(!$ ("payMonth").value)$("payMonth").value=month;
+ const staff=users.filter(x=>x.role==="staff");const filter=$("attendanceStaffFilter");if(filter){const keep=filter.value;filter.innerHTML='<option value="">All staff</option>'+staff.map(x=>`<option value="${esc(x.username)}">${esc(x.name)} (${esc(x.staffId)})</option>`).join("");filter.value=keep}
+ const selected=filter?.value||"";const records=attendance.filter(a=>a.date.startsWith(month)&&(!selected||a.staffUser===selected));
+ const rows=staff.filter(x=>!selected||x.username===selected).map(st=>{const own=records.filter(a=>a.staffUser===st.username);const present=own.filter(a=>a.status==="Present").length;const absent=own.filter(a=>a.status==="Absent").length;const days=Number(st.workDays||26);const salary=Number(st.monthlySalary||0);const pay=Math.round((salary/days)*present);return {st,present,absent,pay,own}});
+ const html=rows.map(({st,present,absent,pay,own})=>`<tr><td><b>${esc(st.name)}</b><br><small>${esc(st.staffId)}</small></td><td>${present}</td><td>${absent}</td><td>${money(st.monthlySalary||0)}</td><td>${money(pay)}</td><td><button class="alt" data-att-mark="${esc(st.username)}" data-att-status="Present">Present</button> <button class="red" data-att-mark="${esc(st.username)}" data-att-status="Absent">Absent</button> <button data-slip="${esc(st.username)}">Payslip</button></td></tr>`).join("");
+ $("attendanceTable").innerHTML=rows.length?`<table><thead><tr><th>Staff</th><th>Present days</th><th>Absent days</th><th>Monthly salary</th><th>Calculated salary</th><th>Admin actions</th></tr></thead><tbody>${html}</tbody></table>`:'<p class="muted">No staff found.</p>';
+ $("attendanceCards").innerHTML=rows.map(({st,present,absent,pay})=>`<div class="leadcard"><b>${esc(st.name)} · ${esc(st.staffId)}</b><div class="meta">Present: ${present} days · Absent: ${absent} days</div><div>Monthly salary: ${money(st.monthlySalary||0)}</div><b>Calculated salary: ${money(pay)}</b><div class="actions"><button class="alt" data-att-mark="${esc(st.username)}" data-att-status="Present">Mark Present</button><button class="red" data-att-mark="${esc(st.username)}" data-att-status="Absent">Mark Absent</button><button data-slip="${esc(st.username)}">Generate payslip</button></div></div>`).join("");
+ $("payrollSummary").textContent=`Payroll formula: Monthly salary ÷ ${rows[0]?.st.workDays||26} scheduled working days × Present days. Month: ${month}.`;
+}
+function setAttendance(username,status){if(!admin())return;const date=$("attendanceDate").value||localDate();let a=attendance.find(x=>x.staffUser===username&&x.date===date);if(!a){const st=users.find(x=>x.username===username);a={staffUser:username,staffId:st?.staffId||"",date,loginAt:"",source:"Admin marked",status,updatedAt:nowStamp()};attendance.push(a)}else{a.status=status;a.updatedAt=nowStamp();a.source="Admin marked"}saveAttendance();renderAttendance()}
+function amountWordsIndian(num){
+ const n=Math.round(Number(num)||0);if(n===0)return "Zero Rupees Only";
+ const ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+ function under1000(x){let out="";if(x>=100){out+=ones[Math.floor(x/100)]+" Hundred ";x%=100}if(x>=20){out+=tens[Math.floor(x/10)]+" ";x%=10}if(x)out+=ones[x]+" ";return out}
+ let x=n,out="";for(const [v,label] of [[10000000,"Crore "],[100000,"Lakh "],[1000,"Thousand "]]){if(x>=v){out+=under1000(Math.floor(x/v))+label;x%=v}}out+=under1000(x);return out.trim()+" Rupees Only";
+}
+function generatePayslip(username){
+ const st=users.find(x=>x.username===username);if(!st)return;
+ const month=$("payMonth").value||monthNow(),list=attendance.filter(a=>a.staffUser===username&&a.date.startsWith(month));
+ const present=list.filter(a=>a.status==="Present").length,absent=list.filter(a=>a.status==="Absent").length;
+ const scheduled=Number(st.workDays||26),paidDays=Math.min(present,scheduled),lopDays=Math.max(0,scheduled-paidDays);
+ const [y,m]=month.split("-");const title=new Date(Number(y),Number(m)-1,1).toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+ const factor=scheduled?paidDays/scheduled:0;
+ const base=Number(st.basicSalary||0),hra=Number(st.hra||0),allow=Number(st.allowance||0),bonus=Number(st.bonus||0);
+ const components=[{name:"BASIC SALARY",v:base},{name:"HOUSE RENT ALLOWANCE",v:hra},{name:"OTHER ALLOWANCE",v:allow},{name:"BONUS / INCENTIVE",v:bonus}];
+ const configured=components.reduce((a,x)=>a+x.v,0);if(configured===0)components[0].v=Number(st.monthlySalary||0);
+ const earn=components.map(x=>({name:x.name,amount:Math.round(x.v*factor)}));
+ const deductions=[{name:"PROVIDENT FUND",amount:Math.round(Number(st.pfDeduction||0)*factor)},{name:"ESI",amount:Math.round(Number(st.esiDeduction||0)*factor)},{name:"OTHER DEDUCTIONS",amount:Math.round(Number(st.otherDeduction||0)*factor)}];
+ const gross=earn.reduce((a,x)=>a+x.amount,0),deduct=deductions.reduce((a,x)=>a+x.amount,0),net=Math.max(0,gross-deduct);
+ const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print the payslip.");return}
+ const cell=(v)=>esc(v||"—"),logoSrc=document.querySelector(".brandlogo")?.src||"";
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Payslip ${cell(st.staffId)} ${month}</title><style>
+ @page{size:A4;margin:15mm}*{box-sizing:border-box}body{font:11px Arial,sans-serif;color:#111;margin:0;padding:18px}.sheet{max-width:780px;margin:auto;border:1px solid #333}.head{display:grid;grid-template-columns:100px 1fr;align-items:center;border-bottom:1px solid #333;padding:9px 12px;gap:10px}.logo{width:82px;height:55px;object-fit:contain}.company{text-align:right;font-size:19px;font-weight:bold}.right{text-align:right}.sub{font-size:11px;font-weight:normal;margin-top:5px}.staffgrid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #333}.staffgrid>div{padding:9px 12px;line-height:1.7}.line{display:flex;gap:8px}.line b{width:125px;display:inline-block}.paytitle{font-weight:bold;text-align:center;background:#eee;border-bottom:1px solid #333;padding:6px}.paytable{width:100%;border-collapse:collapse}.paytable th,.paytable td{border:1px solid #777;padding:6px 7px;font-size:10px}.paytable th{background:#f2f2f2;text-align:left}.paytable td.num,.paytable th.num{text-align:right}.paytable .total{font-weight:bold;background:#f6f6f6}.net{text-align:right;padding:9px 12px;border-top:1px solid #333;font-weight:bold}.words{padding:8px 12px;border-top:1px solid #333}.foot{padding:12px;font-size:9px;color:#444}.print{margin:14px auto;display:block;padding:9px 18px}@media print{body{padding:0}.print{display:none}.sheet{max-width:none}}
+ </style></head><body><div class="sheet"><div class="head"><img class="logo" src="${logoSrc}" alt="LFS logo"><div class="company">LIVING FINANCIAL SERVICES<div class="sub">PaySlip for the month of ${cell(title)}</div><div class="sub">Employee Salary Statement</div></div></div>
+ <div class="staffgrid"><div><div class="line"><b>Employee Code</b>: ${cell(st.staffId)}</div><div class="line"><b>Employee Name</b>: ${cell(st.name)}</div><div class="line"><b>Designation</b>: ${cell(st.designation)}</div><div class="line"><b>Department</b>: ${cell(st.department)}</div><div class="line"><b>Bank Name</b>: ${cell(st.bankName)}</div><div class="line"><b>Bank A/c No.</b>: ${cell(st.bankAccount)}</div><div class="line"><b>IFSC Code</b>: ${cell(st.ifsc)}</div><div class="line"><b>UAN No.</b>: ${cell(st.uan)}</div><div class="line"><b>PF No.</b>: ${cell(st.pfNumber)}</div></div><div><div class="line"><b>Location</b>: ${cell(st.location||st.address)}</div><div class="line"><b>PAN No.</b>: ${cell(st.pan)}</div><div class="line"><b>ESI No.</b>: ${cell(st.esiNumber)}</div><div class="line"><b>Date of Joining</b>: ${cell(st.joiningDate)}</div><div class="line"><b>Paid Days</b>: ${paidDays}</div><div class="line"><b>LOP Days</b>: ${lopDays}</div><div class="line"><b>Scheduled Days</b>: ${scheduled}</div><div class="line"><b>Mobile</b>: ${cell(st.mobile)}</div><div class="line"><b>Email</b>: ${cell(st.email)}</div></div></div>
+ <div class="paytitle">PAY ELEMENTS</div><table class="paytable"><thead><tr><th style="width:34%">PAY ELEMENTS</th><th class="num">SALARY (₹)</th><th style="width:34%">DEDUCTIONS</th><th class="num">AMOUNT (₹)</th></tr></thead><tbody>${Array.from({length:Math.max(earn.length,deductions.length)},(_,i)=>`<tr><td>${earn[i]?earn[i].name:""}</td><td class="num">${earn[i]?earn[i].amount.toLocaleString("en-IN"):""}</td><td>${deductions[i]?deductions[i].name:""}</td><td class="num">${deductions[i]?deductions[i].amount.toLocaleString("en-IN"):""}</td></tr>`).join("")}<tr class="total"><td>Total Earnings</td><td class="num">${gross.toLocaleString("en-IN")}</td><td>Total Deductions</td><td class="num">${deduct.toLocaleString("en-IN")}</td></tr></tbody></table><div class="net">NET SALARY : ₹ ${net.toLocaleString("en-IN")}</div><div class="words"><b>AMOUNT IN WORDS :</b> ${amountWordsIndian(net)}</div><div class="words"><b>MODE OF PAYMENT :</b> Bank Transfer / NEFT</div><div class="foot">This is a computer-generated payslip. Please contact the Admin for any queries.<br><br>For LIVING FINANCIAL SERVICES<br><br>Authorized Signatory</div></div><button class="print" onclick="window.print()">Print / Save as PDF</button>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker registration failed:", err));
+  });
+}
+</script>
+</body></html>`);w.document.close();
+}
+$("attendanceRefresh").onclick=()=>runRefresh($("attendanceRefresh"),"Refreshing attendance...");$("payMonth").onchange=renderAttendance;$("attendanceDate").value=localDate();$("attendanceDate").onchange=renderAttendance;$("attendanceStaffFilter").onchange=renderAttendance;$("generateAllPayslips").onclick=()=>{const st=users.find(x=>x.role==="staff"&&x.username===$("attendanceStaffFilter").value)||users.find(x=>x.role==="staff");if(st)generatePayslip(st.username);else alert("No staff account found.")};
+document.addEventListener("click",e=>{const m=e.target.closest("[data-att-mark]");if(m)setAttendance(m.dataset.attMark,m.dataset.attStatus);const p=e.target.closest("[data-slip]");if(p)generatePayslip(p.dataset.slip)});
+
+
+(async function restoreSession(){
+ if(!authToken)return;
+ try{
+  // The backend exposes no session introspection action. Require a fresh login after page reload.
+  await api("getDashboard",{},authToken);
+  const cached=sessionStorage.getItem("lfs_user");
+  if(!cached){authToken="";sessionStorage.removeItem("lfs_api_token");return}
+  user=JSON.parse(cached);await refreshAll();
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("userbar").classList.remove("hidden");
+  $("who").textContent=user.name+" · "+user.role.toUpperCase();$("roleLabel").textContent=user.role.toUpperCase()+" ACCOUNT";
+  document.body.classList.toggle("staff-session",!admin());$("staffTab").classList.toggle("hidden",!admin());$("staffBottomNav").classList.toggle("hidden",admin());
+  render();tab("dashboard");
+ }catch(e){authToken="";sessionStorage.removeItem("lfs_api_token");sessionStorage.removeItem("lfs_user")}
+})();
+
+</script>
+</body></html>
