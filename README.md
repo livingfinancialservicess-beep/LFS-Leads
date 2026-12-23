@@ -1,27 +1,22 @@
-# Living Financial Services CRM Android App
+# One Serve Point Android APK wrapper
 
-This Android Studio project wraps your live CRM website in an Android WebView and uses the supplied LFS green/blue logo as the launcher icon.
+This Android app opens your live website `https://oneservepoint.com` in a full-screen WebView. The uploaded LFS logo is used as the Android launcher icon. The supplied HTML is included as `app/src/main/assets/website_backup.html` as a project reference/backup; the app loads the live website by default.
 
-## Website URL
-The app currently opens `https://oneservepoint.com`.
-If your CRM is hosted at a different URL, edit `START_URL` in:
-`app/src/main/java/com/livingfinserv/crm/MainActivity.java`
+## Build APK through GitHub (no Android Studio needed)
 
-## Build APK using GitHub (easy method)
-1. Create a new GitHub repository (for example `living-finserv-crm-android`).
-2. Upload all files and folders in this project to the repository root.
-3. Open **Actions** tab. The workflow `Build Android APK` runs automatically.
-4. When it finishes, open the workflow run → **Artifacts** → download `LFS-CRM-APK`.
-5. Extract the ZIP and install `app-debug.apk` on your Android phone. On the phone, allow installation from that source if prompted.
+1. Sign in to GitHub and create a new **Public or Private repository** named `OneServePoint`.
+2. Upload/extract all files and folders from this project ZIP into the repository root (including `.github`).
+3. Open **Actions** tab and allow workflows if GitHub asks.
+4. Choose **Build Android APK** → **Run workflow** (or push a commit to `main`).
+5. When completed, open the workflow run → **Artifacts** → download `OneServePoint-APK`.
+6. Extract the artifact ZIP; install `app-debug.apk` on Android. If prompted, allow installing apps from that browser/file manager.
 
-## Build locally with Android Studio
-1. Open this folder in Android Studio.
-2. Let Gradle sync finish.
-3. Select **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-4. APK is normally created at `app/build/outputs/apk/debug/app-debug.apk`.
+## Change the website address
+
+Edit `HOME_URL` in `app/src/main/java/com/oneservepoint/app/MainActivity.java`, then commit and rebuild.
 
 ## Notes
+
 - Internet is required because the app loads the live website.
-- HTML file uploaded with the request is included as `app/src/main/assets/LFS_CRM_Final_HTML.html` as a backup reference; the app opens the live website by default.
-- WebView file upload is enabled for the CRM's document-upload fields.
-- This is a basic WebView app project, not a signed Play Store release. For Play Store publishing, create a release keystore and build a signed release APK/AAB.
+- Website login, Firebase/backend, forms, and uploads must already work on the live site for the app to work.
+- This is a debug APK for testing/internal distribution. For Play Store publishing, create a signed release build.
