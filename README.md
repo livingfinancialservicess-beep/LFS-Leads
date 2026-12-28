@@ -1,22 +1,25 @@
-# One Serve Point Android APK wrapper
+# LSP CRM – Android WebView App
 
-This Android app opens your live website `https://oneservepoint.com` in a full-screen WebView. The uploaded LFS logo is used as the Android launcher icon. The supplied HTML is included as `app/src/main/assets/website_backup.html` as a project reference/backup; the app loads the live website by default.
+- App name: **LSP CRM**
+- Website loaded: https://oneservepoint.com/
+- Package: `com.oneservepoint.crm`
+- Launcher icon: supplied blue/green LFS emblem.
 
-## Build APK through GitHub (no Android Studio needed)
+## Android capabilities
+- Runtime camera and microphone permission prompts for web camera/microphone access (`getUserMedia`).
+- Runtime location permission prompts for browser geolocation.
+- File/document picker for PDFs, images and other documents.
+- Image upload picker includes a camera capture option for single-image fields.
+- Website is loaded over HTTPS; external domains are blocked inside the app.
 
-1. Sign in to GitHub and create a new **Public or Private repository** named `OneServePoint`.
-2. Upload/extract all files and folders from this project ZIP into the repository root (including `.github`).
-3. Open **Actions** tab and allow workflows if GitHub asks.
-4. Choose **Build Android APK** → **Run workflow** (or push a commit to `main`).
-5. When completed, open the workflow run → **Artifacts** → download `OneServePoint-APK`.
-6. Extract the artifact ZIP; install `app-debug.apk` on Android. If prompted, allow installing apps from that browser/file manager.
+Android permissions are requested when the website first asks to use the related feature. Android does not allow an app to silently enable permissions; the phone user must approve each prompt. File selection uses Android's system picker, so broad storage permission is not required.
 
-## Change the website address
-
-Edit `HOME_URL` in `app/src/main/java/com/oneservepoint/app/MainActivity.java`, then commit and rebuild.
+## Build APK with GitHub
+1. Create a new GitHub repository.
+2. Extract this ZIP and upload the **contents** of `LSP-CRM-Android-GitHub` to the repository root (do not upload the outer folder as an extra nested level).
+3. Open **Actions** and run **Build LSP CRM Android APK**, or push to the `main` branch.
+4. Open the completed workflow and download the `LSP-CRM-APK` artifact.
+5. Install `app-debug.apk` on your Android phone.
 
 ## Notes
-
-- Internet is required because the app loads the live website.
-- Website login, Firebase/backend, forms, and uploads must already work on the live site for the app to work.
-- This is a debug APK for testing/internal distribution. For Play Store publishing, create a signed release build.
+The app opens the live website, so website changes appear without rebuilding the APK. The Android project supplies native permission and file-picker support; the website must still contain working file input, camera/microphone, or geolocation code to invoke those features. Server-side upload/Google Drive behavior must be configured on the website/backend separately.
