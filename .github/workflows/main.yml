@@ -1,0 +1,37 @@
+name: LFS CRM APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract LFS project if uploaded as a ZIP
+        run: |
+          if [ ! -f settings.gradle ]; then
+            unzip -q LFS_CRM_GitHub.zip 'app/*' settings.gradle gradle.properties
+          fi
+          test -f app/build.gradle
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build and verify
+        run: |
+          gradle --no-daemon :app:assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk LFS-CRM.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify LFS-CRM.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LFS-CRM-APK
+          path: LFS-CRM.apk
+          if-no-files-found: error
