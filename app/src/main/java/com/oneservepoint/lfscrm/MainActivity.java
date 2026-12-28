@@ -1,0 +1,229 @@
+package com.oneservepoint.lfscrm;
+
+import android.app.*;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.*;
+import android.provider.MediaStore;
+import android.webkit.*;
+import android.widget.*;
+import androidx.core.content.FileProvider;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import java.io.*;
+import java.util.*;
+import static android.Manifest.permission.*;
+
+public final class MainActivity extends Activity {
+    private static final String HOME = "https://oneservepoint.com/";
+    private static final int MEDIA=11, GEO=12, CAMERA_FILE=13, PICK=14, PHOTO=15;
+    private WebView web;
+    private PermissionRequest media;
+    private GeolocationPermissions.Callback geo;
+    private String geoOrigin;
+    private ValueCallback<Uri[]> files;
+    private File photo;
+    private Uri output;
+    private int pending;
+    private boolean waiting;
+
+    private boolean trusted(Uri u) {
+        return u!=null && "https".equalsIgnoreCase(u.getScheme())
+            && ("oneservepoint.com".equalsIgnoreCase(u.getEncodedAuthority())
+            || "oneservepoint.com:443".equalsIgnoreCase(u.getEncodedAuthority()));
+    }
+    private boolean local() {
+        return web!=null && web.getUrl()!=null && trusted(Uri.parse(web.getUrl()));
+    }
+    private void message(String s){ Toast.makeText(this,s,Toast.LENGTH_LONG).show(); }
+
+    @Override public void onCreate(Bundle state){
+        super.onCreate(state);
+        FrameLayout frame=new FrameLayout(this);
+        web=new WebView(this);
+        frame.addView(web);
+        setContentView(frame);
+        ViewCompat.setOnApplyWindowInsetsListener(frame,(v,i)->{
+            androidx.core.graphics.Insets p=i.getInsets(WindowInsetsCompat.Type.systemBars()
+                |WindowInsetsCompat.Type.displayCutout()|WindowInsetsCompat.Type.ime());
+            v.setPadding(p.left,p.top,p.right,p.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        WebSettings s=web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setGeolocationEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        web.setWebViewClient(new WebViewClient(){
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
+                Uri u=r.getUrl();
+                if(trusted(u)) return false;
+                if(!r.isForMainFrame()) return !"https".equals(u.getScheme());
+                external(u);
+                return true;
+            }
+            @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
+                cancelPending();
+                if(!trusted(Uri.parse(url))) v.stopLoading();
+            }
+            @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){
+                if(r.isForMainFrame()&&!isFinishing()) new AlertDialog.Builder(MainActivity.this)
+                    .setTitle("LFS CRM").setMessage("Cannot load CRM. Check your connection.")
+                    .setPositiveButton("Retry",(d,w)->v.loadUrl(HOME))
+                    .setNegativeButton("Close",(d,w)->finish()).show();
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient(){
+            @Override public void onPermissionRequest(PermissionRequest p){
+                if(!local()||!trusted(p.getOrigin())||pending!=0){p.deny();return;}
+                List<String> needed=new ArrayList<>();
+                for(String r:p.getResources()){
+                    if(PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) needed.add(CAMERA);
+                    else if(PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) needed.add(RECORD_AUDIO);
+                    else {p.deny();return;}
+                }
+                if(needed.isEmpty()){p.deny();return;}
+                media=p;
+                ask(MEDIA,needed.toArray(new String[0]));
+            }
+            @Override public void onPermissionRequestCanceled(PermissionRequest p){
+                if(p==media) media=null;
+            }
+            @Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback cb){
+                if(!local()||!trusted(Uri.parse(origin))||pending!=0){cb.invoke(origin,false,false);return;}
+                geo=cb;
+                geoOrigin=origin;
+                if(has(ACCESS_COARSE_LOCATION)) resolve(GEO);
+                else ask(GEO,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION);
+            }
+            @Override public void onGeolocationPermissionsHidePrompt(){geo=null;}
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
+                if(!local()||files!=null||waiting||pending!=0){cb.onReceiveValue(null);return true;}
+                files=cb;
+                String types=String.join(",",params.getAcceptTypes()).toLowerCase(Locale.ROOT);
+                if(params.isCaptureEnabled() && (types.isEmpty()||types.contains("image")||types.contains(".jpg"))){
+                    ask(CAMERA_FILE,CAMERA);
+                } else {
+                    Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE);
+                    pick.setType("*/*");
+                    Set<String> filters=new LinkedHashSet<>();
+                    for(String raw:types.split(",")){
+                        String t=raw.trim();
+                        if(t.startsWith(".")) t=MimeTypeMap.getSingleton().getMimeTypeFromExtension(t.substring(1));
+                        if(t==null||!t.contains("/")||t.equals("*/*")){filters.clear();break;}
+                        filters.add(t);
+                    }
+                    if(!filters.isEmpty()) pick.putExtra(Intent.EXTRA_MIME_TYPES,filters.toArray(new String[0]));
+                    pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
+                    launch(pick,PICK);
+                }
+                return true;
+            }
+        });
+        web.setDownloadListener((url,agent,disposition,type,size)->{
+            if(url.startsWith("https://")) external(Uri.parse(url));
+        });
+        web.loadUrl(HOME);
+    }
+
+    private void external(Uri u){
+        String scheme=u.getScheme();
+        if("intent".equals(scheme)&&"send".equals(u.getHost()))
+            u=Uri.parse("whatsapp://send?"+u.getEncodedQuery());
+        if(!Arrays.asList("https","tel","mailto","whatsapp","sms").contains(u.getScheme())) return;
+        try{
+            startActivity(new Intent("tel".equals(u.getScheme())?Intent.ACTION_DIAL:Intent.ACTION_VIEW,u));
+        }catch(ActivityNotFoundException | SecurityException e){message("No compatible app installed.");}
+    }
+    private boolean has(String permission){return checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
+    private void ask(int id,String... permissions){
+        for(String p:permissions) if(!has(p)){
+            pending=id;
+            requestPermissions(permissions,id);
+            return;
+        }
+        resolve(id);
+    }
+    @Override public void onRequestPermissionsResult(int id,String[] p,int[] results){
+        super.onRequestPermissionsResult(id,p,results);
+        if(id==pending){pending=0;resolve(id);}
+    }
+    private void resolve(int id){
+        boolean ok=local();
+        if(id==MEDIA && media!=null){
+            PermissionRequest p=media;media=null;
+            for(String r:p.getResources())
+                ok &= has(PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)?CAMERA:RECORD_AUDIO);
+            if(ok) p.grant(p.getResources()); else p.deny();
+        }else if(id==GEO && geo!=null){
+            GeolocationPermissions.Callback cb=geo;geo=null;
+            ok &= has(ACCESS_COARSE_LOCATION)||has(ACCESS_FINE_LOCATION);
+            cb.invoke(geoOrigin,ok,false);
+        }else if(id==CAMERA_FILE && files!=null){
+            ok &= has(CAMERA);
+            if(ok) capture(); else deliver(null);
+        }else return;
+        if(!ok) message("Permission denied. Check Settings → Apps → LFS CRM → Permissions.");
+    }
+    private void capture(){
+        try{
+            File dir=new File(getCacheDir(),"captures");
+            dir.mkdirs();
+            File[] old=dir.listFiles();
+            if(old!=null) for(File f:old) if(f.lastModified()<System.currentTimeMillis()-86400000L) f.delete();
+            photo=File.createTempFile("photo_",".jpg",dir);
+            output=FileProvider.getUriForFile(this,getPackageName()+".photos",photo);
+            Intent camera=new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT,output);
+            camera.setClipData(ClipData.newRawUri("Photo",output));
+            camera.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            launch(camera,PHOTO);
+        }catch(IOException|IllegalArgumentException e){clearPhoto(false);deliver(null);message("Cannot prepare photo.");}
+    }
+    private void launch(Intent intent,int id){
+        try{waiting=true;startActivityForResult(intent,id);}
+        catch(ActivityNotFoundException|SecurityException e){
+            waiting=false;clearPhoto(false);deliver(null);message("Camera or file picker unavailable.");
+        }
+    }
+    private void clearPhoto(boolean keep){
+        if(output!=null) revokeUriPermission(output,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        if(!keep && photo!=null) photo.delete();
+        output=null;photo=null;
+    }
+    private void add(Set<Uri> selected,Uri u){
+        if(u!=null && "content".equals(u.getScheme()) && !(getPackageName()+".photos").equals(u.getAuthority()))
+            selected.add(u);
+    }
+    @Override protected void onActivityResult(int id,int result,Intent data){
+        super.onActivityResult(id,result,data);
+        if(id!=PICK && id!=PHOTO) return;
+        waiting=false;
+        Set<Uri> selected=new LinkedHashSet<>();
+        if(result==RESULT_OK && files!=null && local()){
+            if(id==PHOTO && photo!=null && photo.length()>0) selected.add(output);
+            if(id==PICK && data!=null){
+                add(selected,data.getData());
+                ClipData clip=data.getClipData();
+                if(clip!=null) for(int i=0;i<clip.getItemCount();i++) add(selected,clip.getItemAt(i).getUri());
+            }
+        }
+        clearPhoto(!selected.isEmpty());
+        deliver(selected.isEmpty()?null:selected.toArray(new Uri[0]));
+    }
+    private void deliver(Uri[] result){
+        ValueCallback<Uri[]> cb=files;files=null;
+        if(cb!=null) cb.onReceiveValue(result);
+    }
+    private void cancelPending(){
+        if(media!=null){PermissionRequest p=media;media=null;p.deny();}
+        if(geo!=null){GeolocationPermissions.Callback c=geo;geo=null;c.invoke(geoOrigin,false,false);}
+        deliver(null);
+    }
+    @Override public void onBackPressed(){if(web.canGoBack()) web.goBack();else finish();}
+    @Override protected void onPause(){web.onPause();super.onPause();}
+    @Override protected void onResume(){super.onResume();web.onResume();}
+    @Override protected void onDestroy(){cancelPending();web.destroy();super.onDestroy();}
+}

@@ -1,27 +1,25 @@
-# LFS CRM Android app
+# LFS CRM for Android
 
-This Android WebView app opens the live CRM at https://oneservepoint.com/.
+The WebView opens https://oneservepoint.com/ on Android 7 or newer. Keep the CRM and its JavaScript on your server. The supplied HTML references crm-v7.js. This project does not replace the website or add new web forms.
 
-## Included
-- App name: **LFS CRM**
-- Launcher icon: supplied LFS logo
-- Android permissions: Internet, camera, microphone, fine/coarse location
-- WebView camera/microphone permission bridge
-- File picker for document/photo uploads (including multiple files)
-- Geolocation permission handling
-- External websites open in the browser
+## GitHub
+Use a new private repository. Choose one method.
 
-## Build APK with GitHub Actions
-1. Create a new GitHub repository.
-2. Upload the contents of this project (keep `.github/workflows/Main.yml` at that exact path).
-3. Open **Actions** in GitHub.
-4. Select **Build LFS CRM APK** and click **Run workflow** (or push to `main`).
-5. Open the completed workflow run and download the **LFS-CRM-APK** artifact.
-6. Extract the ZIP artifact to get `app-debug.apk`.
+1. Upload LFS_CRM_GitHub.zip unchanged to the repository root. Create .github/workflows/main.yml using the separately supplied workflow text. Commit to run the build.
+2. Or extract the project and push all its files, including the hidden .github directory, at repository root. No additional workflow needed.
 
-## Important
-- The Android app is a wrapper around the live website; website changes appear automatically.
-- Camera, microphone, location and file access are requested only when the website uses them and Android grants them. The website must use HTTPS and request the relevant browser APIs.
-- Android runtime permission prompts are controlled by Android. Users can deny permissions.
-- This is a debug APK for testing. A Play Store/release APK should be signed with a private release keystore.
-- If the site uses a different host for uploads/authentication, add that host to the in-app trusted-domain logic in `MainActivity.kt` before expecting it to remain inside the app.
+Open Actions → LFS CRM APK → successful run → Artifacts → LFS-CRM-APK. Extract the download and install LFS-CRM.apk on a test phone.
+
+Local build with JDK 17, Gradle 8.11.1 and Android SDK 35
+```
+gradle :app:assembleDebug
+```
+
+## Test before staff use
+- Use a test account and dummy data. Add Lead → Take Photo. Allow Camera, verify preview, capture and retake. Test the native capture option if shown.
+- Select a gallery image and multiple PDF files. Cancel and reopen the picker. Confirm upload with a test lead.
+- Use a site feature requesting microphone or location. Verify the Android prompt and test approximate location. These prompts appear only when requested. No background location or full storage access is requested.
+- Check denial and recovery via Settings → Apps → LFS CRM → Permissions. Check phone camera and microphone privacy switches.
+- Test WhatsApp links and the dialer. External sites open outside the CRM. Only the exact HTTPS CRM origin receives WebView permissions.
+- If the site itself blocks WebView or disables camera via Permissions-Policy, update the hosted web code or headers. Confirm the correct JS file loads.
+- This is a test APK. GitHub runners may generate different debug signing keys on each run. An incompatible update can require uninstalling the previous test app, which clears local data. Sync first. Use a persistent private release signing key for staff distribution. Never commit keys or passwords.
