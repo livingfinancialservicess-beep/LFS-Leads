@@ -1,5 +1,13 @@
 package com.oneservepoint.lfscrm;
 
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+import org.json.JSONObject;
+import android.hardware.biometrics.BiometricPrompt;
+import android.security.keystore.*;
+import java.security.KeyStore;
+import javax.crypto.*;
+import android.util.Base64;
 import android.app.*;
 import android.content.*;
 import android.content.pm.PackageManager;
@@ -126,6 +134,7 @@ public final class MainActivity extends Activity {
         web.setDownloadListener((url,agent,disposition,type,size)->{
             if(url.startsWith("https://")) external(Uri.parse(url));
         });
+        installPhone();
         web.loadUrl(HOME);
     }
 
@@ -149,6 +158,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int id,String[] p,int[] results){
         super.onRequestPermissionsResult(id,p,results);
+        if(id==88&&pushReply!=null){ Runnable callback=pushReply; pushReply=null;callback.run();return;}
         if(id==pending){pending=0;resolve(id);}
     }
     private void resolve(int id){
@@ -226,4 +236,67 @@ public final class MainActivity extends Activity {
     @Override protected void onPause(){web.onPause();super.onPause();}
     @Override protected void onResume(){super.onResume();web.onResume();}
     @Override protected void onDestroy(){cancelPending();web.destroy();super.onDestroy();}
+    private Runnable pushReply;
+    interface Answer {void send(String value,String error);}
+    private void installPhone(){
+        Alerts.channel(this);
+        if(!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER))return;
+        WebViewCompat.addWebMessageListener(web,"LfsPhone",Collections.singleton("https://oneservepoint.com"),(v,msg,origin,main,reply)->{
+            if(!main||!trusted(origin)||!local())return;
+            try{
+                JSONObject data=new JSONObject(msg.getData());
+                String id=data.getString("id"),op=data.getString("op");
+                Answer answer=(value,error)->{
+                    if(local()&&!isDestroyed())reply.postMessage("{\"id\":"+JSONObject.quote(id)+",\"value\":"+JSONObject.quote(value)+",\"error\":"+JSONObject.quote(error)+"}");
+                };
+                if(op.equals("push")){
+                    Runnable get=()->{
+                        if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(POST_NOTIFICATIONS)!=0){
+                            answer.send("","Allow alerts in Android settings");return;
+                        }
+                        com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
+                            .addOnSuccessListener(t->answer.send(t,""))
+                            .addOnFailureListener(ex->answer.send("","Firebase unavailable"));
+                    };
+                    if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(POST_NOTIFICATIONS)!=0){
+                        pushReply=get;requestPermissions(new String[]{POST_NOTIFICATIONS},88);
+                    }else get.run();
+                }else if(op.equals("seal")||op.equals("open")){
+                    if(Build.VERSION.SDK_INT>=28)bio(op.equals("seal"),data.getString("value"),answer);
+                    else answer.send("","Use PIN on this Android version");
+                }
+            }catch(Exception ex){message("Phone service unavailable");}
+        });
+    }
+    @android.annotation.TargetApi(28)
+    private void bio(boolean seal,String text,Answer reply){
+        try{
+            String alias="lfs-quick";
+            KeyStore store=KeyStore.getInstance("AndroidKeyStore");store.load(null);
+            Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
+            if(seal){
+                KeyGenerator gen=KeyGenerator.getInstance("AES","AndroidKeyStore");
+                gen.init(new KeyGenParameterSpec.Builder(alias,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT)
+                    .setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(true)
+                    .setInvalidatedByBiometricEnrollment(true).build());
+                cipher.init(Cipher.ENCRYPT_MODE,gen.generateKey());
+            }else{
+                cipher.init(Cipher.DECRYPT_MODE,store.getKey(alias,null),
+                    new javax.crypto.spec.GCMParameterSpec(128,Base64.decode(text.split(":")[0],Base64.NO_WRAP)));
+            }
+            new BiometricPrompt.Builder(this).setTitle("Unlock LFS CRM")
+                .setNegativeButton("Use PIN",getMainExecutor(),(dialog,which)->reply.send("","Use PIN"))
+                .build().authenticate(new BiometricPrompt.CryptoObject(cipher),new CancellationSignal(),getMainExecutor(),
+                new BiometricPrompt.AuthenticationCallback(){
+                    @Override public void onAuthenticationError(int code,CharSequence msg){reply.send("",msg.toString());}
+                    @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result){
+                        try{
+                            Cipher c=result.getCryptoObject().getCipher();
+                            if(seal)reply.send(Base64.encodeToString(c.getIV(),2)+":"+Base64.encodeToString(c.doFinal(text.getBytes("UTF-8")),2),"");
+                            else reply.send(new String(c.doFinal(Base64.decode(text.split(":")[1],2)),"UTF-8"),"");
+                        }catch(Exception ex){reply.send("","Use PIN and re-enable fingerprint");}
+                    }
+                });
+        }catch(Exception ex){reply.send("","Fingerprint unavailable. Use PIN.");}
+    }
 }
